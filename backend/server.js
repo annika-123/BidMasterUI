@@ -133,19 +133,8 @@ io.on('connection', (socket) => {
     });
     
     socket.on('nextPlayer', () => {
-        if (gameState.playerIndex < gameState.players.length - 1) {
-            gameState.playerIndex++;
-            const result = startAuction(gameState);
-            if (result.success) {
-                io.emit('auctionStarted', gameState.currentPlayer);
-                io.emit('gameState', gameState);
-                startTimer();
-            }
-        } else {
-            // Auction complete
-            gameState.auctionActive = false;
-            io.emit('auctionComplete', gameState.teams);
-        }
+        clearInterval(timerInterval); // Stop current timer if running
+        moveToNextPlayer();
     });
     
     socket.on('resetAuction', () => {
@@ -225,6 +214,31 @@ function endCurrentAuction() {
     gameState.currentBid = 0;
     gameState.highestBidder = null;
     io.emit('gameState', gameState);
+    
+    // Auto-move to next player after 3 seconds
+    setTimeout(() => {
+        moveToNextPlayer();
+    }, 3000);
+}
+
+function moveToNextPlayer() {
+    gameState.playerIndex++;
+    
+    if (gameState.playerIndex < gameState.players.length) {
+        // Start auction for next player
+        const result = startAuction(gameState);
+        if (result.success) {
+            io.emit('auctionStarted', gameState.currentPlayer);
+            io.emit('gameState', gameState);
+            startTimer();
+            console.log(`Auto-started next player: ${gameState.currentPlayer.name}`);
+        }
+    } else {
+        // Auction complete
+        gameState.auctionActive = false;
+        io.emit('auctionComplete', gameState.teams);
+        console.log('Auction completed - all players processed');
+    }
 }
 
 server.listen(PORT, '0.0.0.0', () => {

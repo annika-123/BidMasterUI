@@ -100,7 +100,8 @@ socket.on('playerSold', (data) => {
     setTimeout(() => {
         clearCelebrationOverlay();
         resetAuctionState();
-    }, 3000);
+        showStatusMessage('Next Player', 'Preparing next player for auction...', 'info');
+    }, 2500);
 });
 
 socket.on('playerUnsold', (player) => {
@@ -109,7 +110,8 @@ socket.on('playerUnsold', (player) => {
     setTimeout(() => {
         clearCelebrationOverlay();
         resetAuctionState();
-    }, 3000);
+        showStatusMessage('Next Player', 'Preparing next player for auction...', 'info');
+    }, 2500);
 });
 
 socket.on('auctionComplete', (teams) => {
