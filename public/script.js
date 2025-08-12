@@ -33,6 +33,7 @@ const celebrationDetails = document.getElementById('celebrationDetails');
 let gameState = null;
 let selectedTeam = null;
 let bidHistoryData = [];
+let myTeamPlayers = [];
 
 // Initialize
 document.addEventListener('DOMContentLoaded', () => {
@@ -57,6 +58,7 @@ socket.on('disconnect', () => {
 socket.on('gameState', (state) => {
     gameState = state;
     updateUI();
+    updateMyTeamView(); // Update team view when state changes
 });
 
 socket.on('userUpdate', (data) => {
@@ -117,6 +119,10 @@ socket.on('playerUnsold', (player) => {
 socket.on('auctionComplete', (teams) => {
     showCelebration('Auction Complete!', 'All players have been auctioned');
     showStatusMessage('Auction Complete', 'All players have been sold or passed', 'success');
+    setTimeout(() => {
+        clearCelebrationOverlay();
+        showAuctionComplete(teams);
+    }, 3000);
 });
 
 socket.on('playerPassed', (team) => {
@@ -191,6 +197,15 @@ function setupEventListeners() {
             showStatusMessage('Starting Auction', 'Auction is beginning...', 'info');
         });
     }
+
+    // Tab switching
+    const tabButtons = document.querySelectorAll('.tab-button');
+    tabButtons.forEach(button => {
+        button.addEventListener('click', () => {
+            const tabName = button.dataset.tab;
+            switchTab(tabName);
+        });
+    });
 }
 
 // UI Functions
@@ -223,6 +238,18 @@ function selectTeam(teamName) {
         card.classList.remove('selected');
     });
     teamCard.classList.add('selected');
+    
+    selectedTeam = teamName;
+    teamModal.style.display = 'none';
+    
+    // Show tabs after team selection
+    const auctionTabs = document.getElementById('auctionTabs');
+    if (auctionTabs) {
+        auctionTabs.style.display = 'flex';
+    }
+    
+    showStatusMessage('Team Selected', `You joined ${teamName}`, 'success');
+    updateMyTeamView();
 }
 
 function updateTeamAvailability(takenTeams) {
@@ -542,6 +569,124 @@ const additionalStyles = `
 const styleSheet = document.createElement('style');
 styleSheet.textContent = additionalStyles;
 document.head.appendChild(styleSheet);
+
+// Tab Management Functions
+function switchTab(tabName) {
+    // Update active tab button
+    document.querySelectorAll('.tab-button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+    
+    // Update active tab content
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    
+    if (tabName === 'auction') {
+        document.getElementById('auctionTabContent').classList.add('active');
+    } else if (tabName === 'myteam') {
+        document.getElementById('myTeamTabContent').classList.add('active');
+        updateMyTeamView();
+    }
+}
+
+function updateMyTeamView() {
+    if (!selectedTeam) return;
+    
+    const myTeam = gameState?.teams?.find(t => t.name === selectedTeam);
+    if (!myTeam) return;
+    
+    // Update team header
+    const teamName = document.getElementById('myTeamName');
+    const teamBudget = document.getElementById('myTeamBudget');
+    const teamPlayersCount = document.getElementById('myTeamPlayersCount');
+    const teamLogo = document.getElementById('myTeamLogo');
+    
+    if (teamName) teamName.textContent = selectedTeam;
+    if (teamBudget) teamBudget.textContent = `₹${myTeam.budget}`;
+    if (teamPlayersCount) teamPlayersCount.textContent = myTeam.players.length;
+    
+    // Update team logo based on team
+    if (teamLogo) {
+        teamLogo.innerHTML = getTeamIcon(selectedTeam);
+    }
+    
+    // Update players grid
+    const playersGrid = document.getElementById('myPlayersGrid');
+    if (playersGrid) {
+        if (myTeam.players.length === 0) {
+            playersGrid.innerHTML = `
+                <div class="no-players">
+                    <i class="fas fa-user-plus"></i>
+                    <h3>No players yet</h3>
+                    <p>Your purchased players will appear here</p>
+                </div>
+            `;
+        } else {
+            playersGrid.innerHTML = myTeam.players.map(player => `
+                <div class="player-card-mini">
+                    <h4>${player.name}</h4>
+                    <div class="player-meta">
+                        <span class="role">${player.role}</span>
+                        <span class="country">${player.country}</span>
+                    </div>
+                    <div class="price">Bought: ₹${player.soldPrice}</div>
+                </div>
+            `).join('');
+        }
+    }
+}
+
+function getTeamIcon(teamName) {
+    const icons = {
+        'Mumbai Indians': '<i class="fas fa-shield-alt"></i>',
+        'Royal Challengers Bangalore': '<i class="fas fa-fire"></i>',
+        'Chennai Super Kings': '<i class="fas fa-crown"></i>'
+    };
+    return icons[teamName] || '<i class="fas fa-users"></i>';
+}
+
+function showAuctionComplete(teams) {
+    // Hide main content and show completion screen
+    document.getElementById('auctionTabContent').style.display = 'none';
+    document.getElementById('myTeamTabContent').style.display = 'none';
+    document.getElementById('auctionTabs').style.display = 'none';
+    document.getElementById('auctionCompleteScreen').style.display = 'block';
+    
+    // Populate final teams
+    const finalTeamsGrid = document.getElementById('finalTeamsGrid');
+    if (finalTeamsGrid && teams) {
+        finalTeamsGrid.innerHTML = teams.map(team => `
+            <div class="final-team-card">
+                <div class="final-team-header">
+                    <div class="final-team-logo">
+                        ${getTeamIcon(team.name)}
+                    </div>
+                    <div class="final-team-info">
+                        <h3>${team.name}</h3>
+                        <div class="final-team-stats">
+                            Players: ${team.players.length} | Remaining Budget: ₹${team.budget}
+                        </div>
+                    </div>
+                </div>
+                <div class="final-players-list">
+                    ${team.players.length > 0 ? team.players.map(player => `
+                        <div class="final-player-item">
+                            <div>
+                                <strong>${player.name}</strong><br>
+                                <small>${player.role} • ${player.country}</small>
+                            </div>
+                            <div style="text-align: right;">
+                                <strong>₹${player.soldPrice}</strong>
+                            </div>
+                        </div>
+                    `).join('') : '<div style="text-align: center; color: var(--text-secondary); padding: 2rem;">No players purchased</div>'}
+                </div>
+            </div>
+        `).join('');
+    }
+}
 
 // Cleanup on page unload
 window.addEventListener('beforeunload', () => {
