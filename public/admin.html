@@ -45,6 +45,15 @@
             
             <div class="control-section">
                 <h3>Player Management</h3>
+                <div class="connection-info" style="margin-bottom: 1rem; padding: 0.75rem; background: var(--bg-tertiary); border-radius: var(--border-radius-small);">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <span style="font-size: 0.9rem; color: var(--text-secondary);">Connected Users:</span>
+                        <span id="userCount" style="font-weight: 600; color: var(--success-color);">0</span>
+                    </div>
+                    <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.25rem;">
+                        You can start the auction with any number of connected users
+                    </div>
+                </div>
                 <div class="button-group">
                     <button class="btn btn-primary" id="startAuction">
                         <i class="fas fa-play"></i> Start Auction

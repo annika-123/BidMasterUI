@@ -166,6 +166,12 @@ function updateConnectionStatus(connected) {
 
 function updateConnectedUsers(count) {
     connectedUsers.textContent = count;
+    
+    // Also update the user count in the control panel
+    const userCountEl = document.getElementById('userCount');
+    if (userCountEl) {
+        userCountEl.textContent = count;
+    }
 }
 
 function updateTimer(time) {

@@ -182,13 +182,20 @@ function updateOnlineCount(count) {
 }
 
 function selectTeam(teamName) {
+    // Check if team is already taken
+    const teamCard = document.querySelector(`[data-team="${teamName}"]`);
+    if (teamCard.classList.contains('taken')) {
+        showStatusMessage('Team Unavailable', `${teamName} is already selected by another user`, 'error');
+        return;
+    }
+    
     socket.emit('selectTeam', teamName);
     
     // Visual feedback
     document.querySelectorAll('.team-card').forEach(card => {
         card.classList.remove('selected');
     });
-    document.querySelector(`[data-team="${teamName}"]`).classList.add('selected');
+    teamCard.classList.add('selected');
 }
 
 function updateTeamAvailability(takenTeams) {
