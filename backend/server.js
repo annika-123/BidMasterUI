@@ -76,6 +76,14 @@ io.on('connection', (socket) => {
         });
         
         console.log(`User ${socket.id} selected team: ${teamName}`);
+        
+        // Check if we should notify about ready to start
+        const teamsWithPlayers = Array.from(gameState.connectedUsers.values()).map(user => user.team);
+        if (teamsWithPlayers.length >= 1 && !gameState.auctionActive) {
+            io.emit('readyToStart', {
+                message: `${teamsWithPlayers.length} team(s) ready! Admin can start the auction.`
+            });
+        }
     });
     
     // Handle bid placement

@@ -132,7 +132,15 @@
                         <i class="fas fa-clock"></i>
                     </div>
                     <h2>Waiting for auction to start...</h2>
-                    <p>Players are getting ready to join the auction</p>
+                    <p id="waitingMessage">Players are getting ready to join the auction</p>
+                    <div class="start-controls" id="startControls" style="display: none; margin-top: 2rem;">
+                        <button class="btn btn-primary" id="quickStartAuction">
+                            <i class="fas fa-play"></i> Start Auction Now
+                        </button>
+                        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem;">
+                            Or use the Admin Panel for full control
+                        </p>
+                    </div>
                 </div>
 
                 <!-- Timer and Bid Section -->

@@ -126,6 +126,22 @@ socket.on('error', (message) => {
     shakeElement(bidButton);
 });
 
+socket.on('readyToStart', (data) => {
+    showStatusMessage('Ready to Start', data.message, 'success');
+    
+    // Update waiting state to show ready status
+    const waitingMessage = document.getElementById('waitingMessage');
+    const startControls = document.getElementById('startControls');
+    
+    if (waitingMessage) {
+        waitingMessage.textContent = `${data.message} Ready to begin!`;
+    }
+    
+    if (startControls && selectedTeam) {
+        startControls.style.display = 'block';
+    }
+});
+
 // Event Listeners
 function setupEventListeners() {
     // Team selection
@@ -164,6 +180,15 @@ function setupEventListeners() {
         updateBidHistory();
         showStatusMessage('History Cleared', 'Bid history has been cleared', 'success');
     });
+
+    // Quick start auction button
+    const quickStartButton = document.getElementById('quickStartAuction');
+    if (quickStartButton) {
+        quickStartButton.addEventListener('click', () => {
+            socket.emit('startAuction');
+            showStatusMessage('Starting Auction', 'Auction is beginning...', 'info');
+        });
+    }
 }
 
 // UI Functions
