@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Virat Kohli",
+    "role": "Batsman",
+    "country": "India",
+    "basePrice": 200
+  },
+  {
+    "name": "Rohit Sharma",
+    "role": "Batsman",
+    "country": "India",
+    "basePrice": 180
+  },
+  {
+    "name": "MS Dhoni",
+    "role": "Wicket-keeper",
+    "country": "India",
+    "basePrice": 150
+  },
+  {
+    "name": "Jasprit Bumrah",
+    "role": "Bowler",
+    "country": "India",
+    "basePrice": 120
+  },
+  {
+    "name": "Hardik Pandya",
+    "role": "All-rounder",
+    "country": "India",
+    "basePrice": 100
+  },
+  {
+    "name": "KL Rahul",
+    "role": "Wicket-keeper",
+    "country": "India",
+    "basePrice": 90
+  },
+  {
+    "name": "Rashid Khan",
+    "role": "Bowler",
+    "country": "Afghanistan",
+    "basePrice": 80
+  },
+  {
+    "name": "Andre Russell",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "basePrice": 75
+  },
+  {
+    "name": "David Warner",
+    "role": "Batsman",
+    "country": "Australia",
+    "basePrice": 70
+  },
+  {
+    "name": "Kagiso Rabada",
+    "role": "Bowler",
+    "country": "South Africa",
+    "basePrice": 65
+  },
+  {
+    "name": "Jos Buttler",
+    "role": "Wicket-keeper",
+    "country": "England",
+    "basePrice": 60
+  },
+  {
+    "name": "Trent Boult",
+    "role": "Bowler",
+    "country": "New Zealand",
+    "basePrice": 55
+  },
+  {
+    "name": "Glenn Maxwell",
+    "role": "All-rounder",
+    "country": "Australia",
+    "basePrice": 50
+  },
+  {
+    "name": "Quinton de Kock",
+    "role": "Wicket-keeper",
+    "country": "South Africa",
+    "basePrice": 45
+  },
+  {
+    "name": "Pat Cummins",
+    "role": "Bowler",
+    "country": "Australia",
+    "basePrice": 40
+  },
+  {
+    "name": "Sunil Narine",
+    "role": "All-rounder",
+    "country": "West Indies",
+    "basePrice": 35
+  },
+  {
+    "name": "Shikhar Dhawan",
+    "role": "Batsman",
+    "country": "India",
+    "basePrice": 30
+  },
+  {
+    "name": "Mohammed Shami",
+    "role": "Bowler",
+    "country": "India",
+    "basePrice": 25
+  },
+  {
+    "name": "Faf du Plessis",
+    "role": "Batsman",
+    "country": "South Africa",
+    "basePrice": 20
+  },
+  {
+    "name": "Yuzvendra Chahal",
+    "role": "Bowler",
+    "country": "India",
+    "basePrice": 15
+  }
+]
